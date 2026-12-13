@@ -23,7 +23,7 @@ const copy = {
     ask: "Ask us",
     notListed: "Don't see your venue?",
     notListed2: "we've probably shot nearby.",
-    cols: { event: "Event", venue: "Venue", photo: "Photography", highlight: "Highlight video", recording: "Event recording", raw: "Raw footage" },
+    cols: { event: "Event", venue: "Venue", photo: "Photography", highlight: "Highlight video", recording: "Presentation recording", raw: "Raw footage" },
     groupPhoto: "Photo", groupVideo: "Video",
   },
   jp: {
@@ -42,7 +42,7 @@ const copy = {
     ask: "お問い合わせ",
     notListed: "ご希望の会場が見つかりませんか？",
     notListed2: "お気軽にご相談ください。",
-    cols: { event: "イベント", venue: "会場", photo: "写真撮影", highlight: "ハイライト動画", recording: "記録撮影", raw: "素材データ納品" },
+    cols: { event: "イベント", venue: "会場", photo: "写真撮影", highlight: "ハイライト動画", recording: "プレゼン収録", raw: "素材データ納品" },
     groupPhoto: "写真", groupVideo: "映像",
   },
 } as const;

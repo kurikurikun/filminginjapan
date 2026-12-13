@@ -43,9 +43,10 @@ export const coveredEvents: CoveredEvent[] = [
   },
   {
     name: "HEC Paris executive leadership programme", nameJa: "HEC Paris エグゼクティブ・リーダーシップ・プログラム", client: "HEC Paris",
-    kind: "Multi-venue study tour", kindJa: "複数会場の研修ツアー",
-    venue: "Palace Hotel Tokyo · Meiji Kinenkan · Happo-en", venueJa: "パレスホテル東京・明治記念館・八芳園", city: "Tokyo", cityJa: "東京",
+    kind: "5-day multi-venue study tour", kindJa: "5日間・複数会場の研修ツアー",
+    venue: "Palace Hotel Tokyo · Meiji Kinenkan · Fujisawa SST · Happo-en", venueJa: "パレスホテル東京・明治記念館・藤沢SST・八芳園", city: "Tokyo", cityJa: "東京",
     photo: true, highlight: true, raw: true,
+    extras: ["Daily photo selects within 48h"], extrasJa: ["毎日の写真セレクトを48時間以内に納品"],
   },
   {
     name: "Celonis Process Intelligence Day Tokyo", client: "Celonis",
@@ -54,10 +55,19 @@ export const coveredEvents: CoveredEvent[] = [
     raw: true,
   },
   {
+    name: "Hello Clever Elevate Tokyo 2026", nameJa: "Hello Clever Elevate 東京 2026", client: "Hello Clever",
+    kind: "Product update & networking evening", kindJa: "製品発表・ネットワーキング",
+    venue: "Spacemarket Shibuya, Jingumae", venueJa: "スペースマーケット渋谷（神宮前）", city: "Tokyo", cityJa: "東京",
+    photo: true, highlight: true, recording: true, raw: true,
+    extras: ["Vertical social edit"], extrasJa: ["縦型SNS動画"],
+  },
+  {
     name: "COMSOL Conference 2026", client: "COMSOL",
-    kind: "Technical conference", kindJa: "技術カンファレンス",
+    kind: "2-day technical conference", kindJa: "2日間の技術カンファレンス",
     venue: "Akasaka Intercity Conference", venueJa: "赤坂インターシティコンファレンス", city: "Tokyo", cityJa: "東京",
     photo: true,
+    extras: ["Same-day photo selects", "Gala dinner & award ceremony"],
+    extrasJa: ["当日写真セレクト", "ガラディナー・表彰式"],
   },
   {
     name: "Princeton Digital Group – Data Centre Opening, Saitama", nameJa: "Princeton Digital Group データセンター開所式（埼玉）", client: "Princeton Digital Group",
@@ -85,9 +95,11 @@ export const coveredEvents: CoveredEvent[] = [
   },
   {
     name: "Asia-Pacific Bronchiectasis & NTM Conference 2026 (APBC2026)", client: "Lena Group",
-    kind: "Medical congress", kindJa: "医学会議",
+    kind: "3-day medical congress", kindJa: "3日間の医学会議",
     venue: "Kioi Conference Center", venueJa: "紀尾井カンファレンス", city: "Tokyo", cityJa: "東京",
-    photo: true, raw: true, extras: ["Speaker interviews"], extrasJa: ["講演者インタビュー"],
+    photo: true, raw: true,
+    extras: ["Speaker interviews", "Poster sessions & welcome reception"],
+    extrasJa: ["講演者インタビュー", "ポスターセッション・ウェルカムレセプション"],
   },
   {
     name: "TCVB MICE Workshop 2025", nameJa: "東京観光財団 MICEワークショップ2025", client: "Tokyo Convention & Visitors Bureau",

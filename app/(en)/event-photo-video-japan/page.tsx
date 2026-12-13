@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import LandingContactForm from "@/components/LandingContactForm";
 import GoogleReviews from "@/components/GoogleReviews";
 import PhotoGallery from "@/components/PhotoGallery";
+import EventPackage from "@/components/EventPackage";
 
 export const metadata: Metadata = {
   title: "Tokyo Event Photographer & Videographer",
@@ -99,6 +100,17 @@ const projects = [
     img: null,
   },
 ];
+
+// Hello Clever Elevate, Tokyo — the client's own LinkedIn selects from the delivered gallery.
+const helloClever = {
+  // Flip videoPending to false once Hello Clever approves the cut: https://video.move-ment.co/v/ee50eae98f
+  videoPending: true,
+  embedUrl: "https://video.move-ment.co/embed/ee50eae98f",
+  photos: Array.from(
+    { length: 12 },
+    (_, i) => `/images/events/hello-clever/event_photo_tokyo_helloclever_elevate_${String(i + 1).padStart(2, "0")}.jpg`
+  ),
+};
 
 const photoEvents = [
   {
@@ -394,8 +406,43 @@ export default function EventVideoPage() {
         </div>
       </section>
 
-      {/* 03 Recent projects */}
-      <Section num="03" label="最近の実績" tone="night" aria-labelledby="projects-heading">
+      {/* 03 One shoot, every format — Hello Clever Elevate */}
+      <Section num="03" label="写真と映像をまとめて" aria-labelledby="package-heading">
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4 mb-4">
+          <div>
+            <Kicker>Photo and video from one shoot</Kicker>
+            <Title id="package-heading" className="fij-h2">Hello Clever Elevate, Tokyo</Title>
+          </div>
+          <p className="text-base" style={{ color: "#6b5a48" }}>
+            Spacemarket Shibuya, Jingumae · around 50 guests
+          </p>
+        </div>
+        <p className="fij-lede max-w-2xl mb-12" style={{ color: "#4a3a2a" }}>
+          Payments platform Hello Clever brought its Elevate event to Tokyo for the first time: a product update
+          and year-end gathering across a single evening. Two of our crew covered it on one booking: one shooting
+          the photography and the highlight video, the other on a locked-off camera for the presentations.
+        </p>
+        <EventPackage
+          lang="en"
+          videoPending={helloClever.videoPending}
+          pendingLabel="Highlight video coming soon"
+          embedUrl={helloClever.embedUrl}
+          videoTitle="Hello Clever Elevate Tokyo vertical highlight video"
+          videoCaption="Vertical highlight reel, cut for social"
+          label="Hello Clever Elevate Tokyo"
+          location="Spacemarket Shibuya, Jingumae"
+          deliverables={[
+            { title: "Event photography", desc: "Full coverage of the presentations and the networking around them, edited and delivered within 48 hours." },
+            { title: "Vertical highlight reel", desc: "A short 9:16 edit of the evening, filmed by the same operator as the stills, graded and ready to post to Instagram and LinkedIn." },
+            { title: "Presentation recordings", desc: "A second operator recorded every presentation in full, in 4K from a locked-off camera at the back of the room, with clean audio." },
+            { title: "Raw footage", desc: "The presentation recordings handed over as raw files, so the client's own marketing team can keep cutting from them." },
+          ]}
+          photos={helloClever.photos}
+        />
+      </Section>
+
+      {/* 04 Recent projects */}
+      <Section num="04" label="最近の実績" tone="night" aria-labelledby="projects-heading">
         <Title id="projects-heading" tone="night" className="fij-h2 mb-16">Recent projects</Title>
         {projects.map((p, i) => (
           <article
@@ -422,8 +469,8 @@ export default function EventVideoPage() {
         ))}
       </Section>
 
-      {/* 04 Photography events */}
-      <Section num="04" label="写真撮影の実績" aria-labelledby="photo-events-heading">
+      {/* 05 Photography events */}
+      <Section num="05" label="写真撮影の実績" aria-labelledby="photo-events-heading">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4 mb-14">
           <Title id="photo-events-heading" className="fij-h2">Photography events</Title>
           <p className="text-base" style={{ color: "#6b5a48" }}>A selection of recent event photography clients:</p>
@@ -431,8 +478,8 @@ export default function EventVideoPage() {
         <PhotoGallery events={photoEvents} lang="en" />
       </Section>
 
-      {/* 05 Client feedback */}
-      <Section num="05" label="お客様の声" bordered aria-labelledby="feedback-heading">
+      {/* 06 Client feedback */}
+      <Section num="06" label="お客様の声" bordered aria-labelledby="feedback-heading">
         <h2 id="feedback-heading" className="sr-only">Client feedback</h2>
         <figure className="mb-16">
           <blockquote className="text-[30px] sm:text-[40px] lg:text-[52px] leading-[1.12] font-semibold tracking-[-0.035em] mb-7">
@@ -454,14 +501,14 @@ export default function EventVideoPage() {
         </div>
       </Section>
 
-      {/* 06 Events we've covered — searchable venue list */}
-      <EventsCovered lang="en" num="06" />
+      {/* 07 Events we have covered — searchable venue list */}
+      <EventsCovered lang="en" num="07" />
 
-      {/* 07 Typical costs */}
-      <EventPricing lang="en" num="07" />
+      {/* 08 Typical costs */}
+      <EventPricing lang="en" num="08" />
 
-      {/* 08 Vertical social clips */}
-      <Section num="08" label="SNS用動画" tone="night" aria-labelledby="social-clips-heading">
+      {/* 09 Vertical social clips */}
+      <Section num="09" label="SNS用動画" tone="night" aria-labelledby="social-clips-heading">
         <div className="flex flex-wrap items-end gap-x-16 gap-y-12">
           <div className="flex-[1_1_320px]">
             <Kicker tone="night">Social clips</Kicker>
@@ -484,8 +531,8 @@ export default function EventVideoPage() {
         </div>
       </Section>
 
-      {/* 09 FAQ */}
-      <Section num="09" label="よくある質問" aria-labelledby="faq-heading">
+      {/* 10 FAQ */}
+      <Section num="10" label="よくある質問" aria-labelledby="faq-heading">
         <div className="flex flex-wrap gap-x-16 gap-y-10">
           <Title id="faq-heading" className="fij-h2 flex-[1_1_240px]">FAQ</Title>
           <div className="flex-[3_1_520px] border-t-2" style={{ borderColor: "#1c1208" }}>
@@ -502,8 +549,8 @@ export default function EventVideoPage() {
         </div>
       </Section>
 
-      {/* 10 Prefer to talk? */}
-      <Section num="10" label="お問い合わせ" tone="ink" aria-labelledby="talk-heading">
+      {/* 11 Prefer to talk? */}
+      <Section num="11" label="お問い合わせ" tone="ink" aria-labelledby="talk-heading">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
           <div>
             <h2 id="talk-heading" className="fij-h2 mb-4">Prefer to talk?</h2>

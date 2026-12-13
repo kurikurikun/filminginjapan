@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import LandingContactForm from "@/components/LandingContactForm";
 import GoogleReviews from "@/components/GoogleReviews";
 import PhotoGallery from "@/components/PhotoGallery";
+import EventPackage from "@/components/EventPackage";
 
 export const metadata: Metadata = {
   title: "東京のイベント撮影・映像制作（英語対応）",
@@ -99,6 +100,17 @@ const projects = [
     img: null,
   },
 ];
+
+// Hello Clever Elevate 東京 — クライアントがLinkedInで使用した納品写真のセレクト。
+const helloClever = {
+  // Hello Cleverの承認が下りたら videoPending を false に: https://video.move-ment.co/v/ee50eae98f
+  videoPending: true,
+  embedUrl: "https://video.move-ment.co/embed/ee50eae98f",
+  photos: Array.from(
+    { length: 12 },
+    (_, i) => `/images/events/hello-clever/event_photo_tokyo_helloclever_elevate_${String(i + 1).padStart(2, "0")}.jpg`
+  ),
+};
 
 const photoEvents = [
   {
@@ -376,8 +388,43 @@ export default function EventVideoPageJP() {
         </div>
       </section>
 
-      {/* 03 Recent projects */}
-      <Section num="03" label="Projects" labelLang="en" tone="night" aria-labelledby="projects-heading">
+      {/* 03 One shoot, every format — Hello Clever Elevate */}
+      <Section num="03" label="Package" labelLang="en" aria-labelledby="package-heading">
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4 mb-4">
+          <div>
+            <Kicker>1回の撮影で、写真も映像も</Kicker>
+            <Title stop="。" id="package-heading" className="fij-h2">Hello Clever Elevate 東京</Title>
+          </div>
+          <p className="text-base" style={{ color: "#6b5a48" }}>
+            スペースマーケット渋谷（神宮前）· 来場者約50名
+          </p>
+        </div>
+        <p className="fij-lede max-w-2xl mb-12" style={{ color: "#4a3a2a" }}>
+          決済プラットフォームのHello Cleverが、自社イベント「Elevate」を初めて東京で開催。製品アップデートと
+          年末の懇親を兼ねた一夜のイベントです。1回のご依頼で2名体制、1名が写真撮影とハイライト動画の撮影、
+          もう1名が固定カメラで複数のプレゼンテーションを収録。
+        </p>
+        <EventPackage
+          lang="jp"
+          videoPending={helloClever.videoPending}
+          pendingLabel="ハイライト動画は近日公開"
+          embedUrl={helloClever.embedUrl}
+          videoTitle="Hello Clever Elevate 東京 縦型ハイライト動画"
+          videoCaption="SNS用の縦型ハイライト動画"
+          label="Hello Clever Elevate 東京"
+          location="スペースマーケット渋谷（神宮前）"
+          deliverables={[
+            { title: "イベント写真撮影", desc: "各プレゼンテーションと前後のネットワーキングを一通り撮影。編集済みデータを48時間以内に納品しました。" },
+            { title: "縦型ハイライト動画", desc: "当日の様子をまとめた9:16のショート動画。写真と同じスタッフが撮影し、カラーグレーディング済みで、InstagramやLinkedInにそのまま投稿できます。" },
+            { title: "プレゼンテーション収録", desc: "もう1名のスタッフが会場後方の固定カメラで、各プレゼンテーションの全編を4K収録。クリアな音声付きです。" },
+            { title: "素材データ納品", desc: "各プレゼンテーションの収録素材はデータのままでも納品。クライアントの社内チームが自由に切り出して活用できます。" },
+          ]}
+          photos={helloClever.photos}
+        />
+      </Section>
+
+      {/* 04 Recent projects */}
+      <Section num="04" label="Projects" labelLang="en" tone="night" aria-labelledby="projects-heading">
         <Title stop="。" id="projects-heading" tone="night" className="fij-h2 mb-16">制作事例</Title>
         {projects.map((p, i) => (
           <article
@@ -404,14 +451,14 @@ export default function EventVideoPageJP() {
         ))}
       </Section>
 
-      {/* 04 Photography events */}
-      <Section num="04" label="Photography" labelLang="en" aria-labelledby="photo-events-heading">
+      {/* 05 Photography events */}
+      <Section num="05" label="Photography" labelLang="en" aria-labelledby="photo-events-heading">
         <Title stop="。" id="photo-events-heading" className="fij-h2 mb-14">写真撮影実績</Title>
         <PhotoGallery events={photoEvents} lang="jp" />
       </Section>
 
-      {/* 05 Client feedback */}
-      <Section num="05" label="Feedback" labelLang="en" bordered aria-labelledby="feedback-heading">
+      {/* 06 Client feedback */}
+      <Section num="06" label="Feedback" labelLang="en" bordered aria-labelledby="feedback-heading">
         <h2 id="feedback-heading" className="sr-only">クライアントの声</h2>
         <figure lang="en" className="mb-16">
           <blockquote className="text-[30px] sm:text-[40px] lg:text-[52px] leading-[1.12] font-semibold tracking-[-0.035em] mb-7">
@@ -433,14 +480,14 @@ export default function EventVideoPageJP() {
         </div>
       </Section>
 
-      {/* 06 Events we've covered — searchable venue list */}
-      <EventsCovered lang="jp" num="06" />
+      {/* 07 Events we have covered — searchable venue list */}
+      <EventsCovered lang="jp" num="07" />
 
-      {/* 07 Typical costs */}
-      <EventPricing lang="jp" num="07" />
+      {/* 08 Typical costs */}
+      <EventPricing lang="jp" num="08" />
 
-      {/* 08 Vertical social clips */}
-      <Section num="08" label="Social" labelLang="en" tone="night" aria-labelledby="social-clips-heading">
+      {/* 09 Vertical social clips */}
+      <Section num="09" label="Social" labelLang="en" tone="night" aria-labelledby="social-clips-heading">
         <div className="flex flex-wrap items-end gap-x-16 gap-y-12">
           <div className="flex-[1_1_320px]">
             <Kicker tone="night">SNSクリップ</Kicker>
@@ -463,8 +510,8 @@ export default function EventVideoPageJP() {
         </div>
       </Section>
 
-      {/* 09 FAQ */}
-      <Section num="09" label="FAQ" labelLang="en" aria-labelledby="faq-heading">
+      {/* 10 FAQ */}
+      <Section num="10" label="FAQ" labelLang="en" aria-labelledby="faq-heading">
         <div className="flex flex-wrap gap-x-16 gap-y-10">
           <Title stop="。" id="faq-heading" className="fij-h2 flex-[1_1_240px]">よくある質問</Title>
           <div className="flex-[3_1_520px] min-w-0 border-t-2" style={{ borderColor: "#1c1208" }}>
@@ -481,8 +528,8 @@ export default function EventVideoPageJP() {
         </div>
       </Section>
 
-      {/* 10 Prefer to talk? */}
-      <Section num="10" label="Contact" labelLang="en" tone="ink" aria-labelledby="talk-heading">
+      {/* 11 Prefer to talk? */}
+      <Section num="11" label="Contact" labelLang="en" tone="ink" aria-labelledby="talk-heading">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
           <div className="flex-[1_1_320px] max-w-2xl">
             <Kicker tone="ink">まずはお気軽に</Kicker>
